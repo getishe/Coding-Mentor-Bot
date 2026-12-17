@@ -1,3 +1,12 @@
+const label = document.getElementById("candidate1Label");
+const label2 = document.getElementById("candidate2Label");
+const label3 = document.getElementById("candidate3Label");
+
+const button1 = document.getElementById("Ethiopia");
+const button2 = document.getElementById("Kenya");
+const button3 = document.getElementById("Uganda");
+const displayResultsButton = document.getElementById("displayResultsButton");
+
 let poll = new Map();
 const addOption = (option) => {
   let result;
@@ -24,12 +33,6 @@ const vote = (option, voterId) => {
   poll.get(option).add(voterId);
   return `Voter ${voterId} voted for "${option}".`;
 };
-console.log(addOption("Turkey"));
-console.log(addOption("Morocco"));
-console.log(addOption("Spain"));
-console.log(vote("Turkey", "v1"));
-console.log(vote("Turkey", "vi2"));
-console.log(vote("Morocco", "vil1"));
 
 const displayResults = () => {
   const resultLines = ["Poll Results:"];
@@ -40,3 +43,47 @@ const displayResults = () => {
 
   return resultLines.join("\n");
 };
+
+addOption("Ethiopia");
+addOption("Kenya");
+addOption("Uganda");
+
+button1.addEventListener("click", () => {
+  const voterId = prompt("Enter your voter ID:");
+  const result = vote("Ethiopia", voterId);
+  document.getElementById("EthiopiaVotes").textContent =
+    `Ethiopia: ${poll.get("Ethiopia").size} votes`;
+  alert(result);
+  // alert(results);
+});
+
+button2.addEventListener("click", () => {
+  const voterId = prompt("Enter your voter ID:");
+  const result = vote("Kenya", voterId);
+  document.getElementById("KenyaVotes").textContent =
+    `Kenya: ${poll.get("Kenya").size} votes`;
+  alert(result);
+  // alert(results);
+});
+
+button3.addEventListener("click", () => {
+  const voterId = prompt("Enter your voter ID:");
+  const result = vote("Uganda", voterId);
+  document.getElementById("UgandaVotes").textContent =
+    `Uganda: ${poll.get("Uganda").size} votes`;
+  alert(result);
+  // alert(results);
+});
+displayResultsButton.addEventListener("click", () => {
+  if (poll.size > 0) {
+    const results = displayResults();
+    alert(results);
+    console.log(results);
+  } else {
+    alert("No votes have been cast yet.");
+  }
+});
+
+// console.log(poll);
+// console.log(poll.clear());
+// console.log(poll);
