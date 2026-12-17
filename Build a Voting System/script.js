@@ -22,15 +22,28 @@ const addOption = (option) => {
 };
 
 const vote = (option, voterId) => {
+  // let hasVoted = false;
   if (!poll.has(option)) {
     return `Option "${option}" does not exist.`;
   }
+  //   // if you want to allow voters to vote for single options,
+  // you can remove this condition and this just fot check if the voter has already voted for the specific option
+  //////////////////////////////////////
+  if ([...poll.values()].some((voters) => voters.has(voterId.trim()))) {
+    hasVoted = true;
+    return `Voter ${voterId} has already voted for
+    for other candidate. Each voter can only vote once.`;
+  }
+  // if you want to allow voters to vote for single options,
+  // you can remove this condition and this just fot check if the voter has already voted for the specific option.
+  /////////////////////////////////////////////
+
   if (poll.has(option)) {
-    if (poll.get(option).has(voterId)) {
+    if (poll.get(option).has(voterId.trim())) {
       return `Voter ${voterId} has already voted for "${option}".`;
     }
   }
-  poll.get(option).add(voterId);
+  poll.get(option).add(voterId.trim());
   return `Voter ${voterId} voted for "${option}".`;
 };
 
@@ -50,6 +63,10 @@ addOption("Uganda");
 
 button1.addEventListener("click", () => {
   const voterId = prompt("Enter your voter ID:");
+  if (!voterId || voterId.trim() === "") {
+    alert("Voter ID cannot be empty.");
+    return;
+  }
   const result = vote("Ethiopia", voterId);
   document.getElementById("EthiopiaVotes").textContent =
     `Ethiopia: ${poll.get("Ethiopia").size} votes`;
@@ -59,6 +76,10 @@ button1.addEventListener("click", () => {
 
 button2.addEventListener("click", () => {
   const voterId = prompt("Enter your voter ID:");
+  if (!voterId || voterId.trim() === "") {
+    alert("Voter ID cannot be empty.");
+    return;
+  }
   const result = vote("Kenya", voterId);
   document.getElementById("KenyaVotes").textContent =
     `Kenya: ${poll.get("Kenya").size} votes`;
@@ -68,6 +89,10 @@ button2.addEventListener("click", () => {
 
 button3.addEventListener("click", () => {
   const voterId = prompt("Enter your voter ID:");
+  if (!voterId || voterId.trim() === "") {
+    alert("Voter ID cannot be empty.");
+    return;
+  }
   const result = vote("Uganda", voterId);
   document.getElementById("UgandaVotes").textContent =
     `Uganda: ${poll.get("Uganda").size} votes`;
@@ -75,15 +100,14 @@ button3.addEventListener("click", () => {
   // alert(results);
 });
 displayResultsButton.addEventListener("click", () => {
-  if (poll.size > 0) {
-    const results = displayResults();
-    alert(results);
-    console.log(results);
+  const hasVotes = [...poll.values()].some((voters) => voters.size > 0);
+
+  if (hasVotes) {
+    alert(displayResults());
   } else {
     alert("No votes have been cast yet.");
   }
 });
-
 // console.log(poll);
 // console.log(poll.clear());
 // console.log(poll);
