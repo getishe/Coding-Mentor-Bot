@@ -16,6 +16,7 @@ const closeButton = document.getElementById("close-form-button");
 const addButton = document.getElementById("add-bookmark-button-form");
 
 const bookmarksList = document.getElementById("bookmark-list-section");
+const categoryList = document.getElementById("category-list");
 const closeListButton = document.getElementById("close-list-button");
 const deleteBookmarkButton = document.getElementById("delete-bookmark-button");
 
@@ -88,8 +89,8 @@ addBookmarkButtonForm.addEventListener("click", () => {
   }
   localStorage.setItem("bookmarks", JSON.stringify(getData));
 
-  console.log(localStorage.getItem("bookmarks"));
-  console.log(getData);
+  // console.log(localStorage.getItem("bookmarks"));
+  // console.log(getData);
   // localStorage.removeItem("bookmarks");
   inputName.value = "";
   inputUrl.value = "";
@@ -105,5 +106,71 @@ const displayOrHideCategory = () => {
 };
 
 viewButton.addEventListener("click", () => {
+  const getData = getBookmarks();
+  const selectedCategory = categorySelect.value;
+  categoryList.innerHTML = "";
+  const matchingBookmarks = getData.filter(
+    (bookmark) => bookmark.category === selectedCategory,
+  );
+
+  if (matchingBookmarks.length === 0) {
+    categoryList.innerHTML = "<p>No Bookmarks Found</p>";
+  } else {
+    matchingBookmarks.forEach(({ name, url }) => {
+      categoryList.innerHTML += `
+    <input type="radio" id="${name}" value="${name}" name="bookmarks">
+    <label for="${name}">
+      <a href="${url}" target="_blank">${name}</a>
+    </label>
+  `;
+    });
+  }
   displayOrHideCategory();
+});
+
+closeListButton.addEventListener("click", () => {
+  bookmarksList.classList.toggle("hidden");
+  mainSection.classList.toggle("hidden");
+});
+
+deleteBookmarkButton.addEventListener("click", () => {
+  const selectedRadio = document.querySelector(
+    'input[name="bookmarks"]:checked',
+  );
+
+  if (!selectedRadio) {
+    return;
+  }
+
+  const getData = getBookmarks();
+  const selectedName = selectedRadio.value;
+  const selectedCategory = categorySelect.value;
+
+  const findIndex = getData.findIndex(
+    (item) => item.name === selectedName && item.category === selectedCategory,
+  );
+
+  if (findIndex !== -1) {
+    getData.splice(findIndex, 1);
+    localStorage.setItem("bookmarks", JSON.stringify(getData));
+
+    const remainingBookmarks = getData.filter(
+      (bookmark) => bookmark.category === selectedCategory,
+    );
+
+    categoryList.innerHTML = "";
+
+    if (remainingBookmarks.length === 0) {
+      categoryList.innerHTML = "<p>No Bookmarks Found</p>";
+    } else {
+      remainingBookmarks.forEach(({ name, url }) => {
+        categoryList.innerHTML += `
+          <input type="radio" name="bookmarks" id="${name}" value="${name}">
+          <label for="${name}">
+            <a href="${url}" target="_blank">${name}</a>
+          </label>
+        `;
+      });
+    }
+  }
 });
