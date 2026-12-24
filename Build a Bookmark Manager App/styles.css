@@ -21,11 +21,15 @@ body {
 }
 
 main {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   min-height: 100vh;
-  padding: 24px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px;
+  gap: 24px;
 }
 
 body {
@@ -51,11 +55,11 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: min(520px, 100%);
-  min-height: 290px;
+  width: 100%;
+  min-height: 480px;
   margin: 0;
   border: 1px solid rgb(241 190 50 / 45%);
-  border-radius: 18px;
+  border-radius: 20px;
   background: rgb(23 23 47 / 92%);
   box-shadow:
     0 24px 60px rgb(0 0 0 / 35%),
@@ -70,7 +74,37 @@ div {
 #main-section,
 #form-section,
 #bookmark-list-section {
-  padding: 32px;
+  padding: 36px;
+}
+
+#main-section {
+  min-height: 520px;
+  background:
+    linear-gradient(rgb(23 23 47 / 92%), rgb(23 23 47 / 92%)),
+    radial-gradient(circle at top right, rgb(241 190 50 / 18%), transparent 45%);
+}
+
+#main-section::before {
+  content: "Dashboard";
+  align-self: center;
+  margin-bottom: 28px;
+  color: var(--yellow);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+#main-section h1 {
+  margin-bottom: 36px;
+}
+
+#form-section {
+  border-color: rgb(254 172 50 / 60%);
+}
+
+#bookmark-list-section {
+  min-height: 420px;
 }
 
 h1,
@@ -110,7 +144,7 @@ label {
 
 #dropdown {
   flex-wrap: wrap;
-  justify-content: space-between;
+  /* justify-content: space-between; */
 }
 
 label {
