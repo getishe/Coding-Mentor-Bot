@@ -65,7 +65,30 @@ const smartHome = new ProjectIdea(
   "Smart Home System",
   "An integrated system to control lighting, temperature, and security devices remotely.",
 );
+const smartPhoneApp = new ProjectIdea(
+  "Smart Phone App",
+  "A mobile application that allows users to manage their smart home devices from anywhere.",
+);
+smartHome.updateProjectStatus(projectStatus.SUCCESS);
+smartPhoneApp.updateProjectStatus(projectStatus.SUCCESS);
+
 const techProjectsBoard = new ProjectIdeaBoard("Tech Projects Board");
+const healthProjectsBoard = new ProjectIdeaBoard("Health Projects Board");
 
 techProjectsBoard.pin(smartHome);
+healthProjectsBoard.pin(smartPhoneApp);
+
 console.log(techProjectsBoard.formatToString());
+console.log(healthProjectsBoard.formatToString());
+
+const smartHome2 = new ProjectIdea(
+  "Smart Home System",
+  "An integrated system to control lighting, temperature, and security devices remotely.",
+);
+
+smartHome2.updateProjectStatus(projectStatus.FAILURE);
+
+const techProjectsBoard2 = new ProjectIdeaBoard("Tech Projects Board");
+techProjectsBoard2.pin(smartHome2);
+techProjectsBoard2.unpin(smartHome2);
+console.log(techProjectsBoard2.formatToString());
