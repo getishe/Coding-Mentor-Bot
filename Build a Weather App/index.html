@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <h1>Weather App</h1>
+
+    <div id="weather-button-container">
+      <select id="city-select">
+        <option value=""></option>
+        <option value="paris">Paris</option>
+        <option value="london">London</option>
+        <option value="tokyo">Tokyo</option>
+        <option value="los angeles">Los Angeles</option>
+        <option value="chicago">Chicago</option>
+        <option value="new york">New York</option>
+      </select>
+      <select id="unit-select">
+        <option value="metric">Celsius</option>
+        <option value="imperial">Fahrenheit</option>
+      </select>
+      <input type="text" id="city-input" placeholder="Enter city name" />
+
+      <button id="get-weather-btn">Get Weather</button>
+    </div>
+    <div class="display">
+      <div id="weather-icon">
+        <img src="" alt="Weather Icon" class="weather-Icon" />
+      </div>
+      <div id="temperature" class="main-temperature"></div>
+      <div id="city-name" class="main-city"></div>
+      <div id="feels-like" class="main-feels-like"></div>
+      <div id="humidity" class="main-humidity"></div>
+      <div id="wind-speed" class="main-wind-speed"></div>
+      <div id="wind-gust" class="main-wind-gust"></div>
+      <div id="pressure" class="main-pressure"></div>
+      <div id="weather-main" class="main-weather-main"></div>
+      <div id="location" class="city-location"></div>
+    </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
