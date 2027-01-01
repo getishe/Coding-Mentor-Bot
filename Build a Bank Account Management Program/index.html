@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank Account Management</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="bank-app">
+      <section class="account-panel" aria-labelledby="account-title">
+        <p class="eyebrow">Personal account</p>
+        <h1 id="account-title">Bank Account</h1>
+
+        <div class="balance-card">
+          <span>Available balance</span>
+          <strong id="balance">$0.00</strong>
+        </div>
+
+        <form id="transaction-form">
+          <label for="amount">Amount</label>
+          <div class="amount-field">
+            <span aria-hidden="true">$</span>
+            <input
+              id="amount"
+              name="amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+              required
+            />
+          </div>
+
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+
+          <div class="actions">
+            <button id="deposit-button" type="button">Deposit</button>
+            <button id="withdraw-button" type="button">Withdraw</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="history-panel" aria-labelledby="history-title">
+        <div class="history-heading">
+          <h2 id="history-title">Transaction history</h2>
+          <span id="transaction-count">0 transactions</span>
+        </div>
+
+        <div class="history-columns">
+          <section aria-labelledby="deposits-title">
+            <h3 id="deposits-title">Deposits</h3>
+            <ul id="deposit-list" class="transaction-list">
+              <li class="empty-state">No deposits yet</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="withdrawals-title">
+            <h3 id="withdrawals-title">Withdrawals</h3>
+            <ul id="withdrawal-list" class="transaction-list">
+              <li class="empty-state">No withdrawals yet</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

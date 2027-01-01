@@ -1,0 +1,194 @@
+:root {
+  color: #183028;
+  font-family: Arial, sans-serif;
+  background: #edf3ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at top left, #d9e9df 0, transparent 32rem),
+    #edf3ee;
+}
+
+.bank-app {
+  width: min(900px, calc(100% - 32px));
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(24, 48, 40, 0.12);
+}
+
+.account-panel,
+.history-panel {
+  padding: 36px;
+}
+
+.account-panel {
+  background: #183028;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #a9c5b7;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.balance-card {
+  margin: 28px 0;
+  padding: 24px;
+  border-radius: 14px;
+  background: #f1c75b;
+  color: #183028;
+}
+
+.balance-card span,
+.balance-card strong {
+  display: block;
+}
+
+.balance-card strong {
+  margin-top: 8px;
+  font-size: 2.25rem;
+}
+
+#transaction-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #dce8e2;
+  font-size: 0.875rem;
+}
+
+.amount-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid #4c645a;
+  border-radius: 8px;
+  background: #fff;
+  color: #183028;
+}
+
+.amount-field span {
+  padding-left: 14px;
+  font-weight: bold;
+}
+
+.amount-field input {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 1rem;
+}
+
+.message {
+  min-height: 20px;
+  margin: 12px 0;
+  color: #dce8e2;
+  font-size: 0.875rem;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button {
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#deposit-button {
+  background: #f1c75b;
+  color: #183028;
+}
+
+#withdraw-button {
+  background: #fff;
+  color: #183028;
+}
+
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid #dde6e1;
+  padding-bottom: 16px;
+}
+
+.history-heading h2 {
+  margin-bottom: 0;
+}
+
+#transaction-count {
+  color: #718078;
+  font-size: 0.75rem;
+}
+
+.history-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding-top: 20px;
+}
+
+.history-columns h3 {
+  font-size: 0.9rem;
+}
+
+.transaction-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction-item,
+.empty-state {
+  padding: 12px 0;
+  border-bottom: 1px solid #edf1ef;
+  font-size: 0.875rem;
+}
+
+.transaction-item strong,
+.transaction-item span {
+  display: block;
+}
+
+.transaction-item span,
+.empty-state {
+  color: #718078;
+}
+
+@media (max-width: 700px) {
+  .bank-app {
+    grid-template-columns: 1fr;
+  }
+
+  .history-columns {
+    grid-template-columns: 1fr;
+  }
+}
